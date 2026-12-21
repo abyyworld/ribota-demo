@@ -1,0 +1,26 @@
+/* Ribota: what both screens share. The look is explained in DESIGN.md. Yellow only ever means: somebody is being asked. */
+@font-face { font-family: Gantari; src: url(fonts/Gantari.woff2) format("woff2"); font-weight: 100 900; font-display: block; }
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+:root { --day: #edf0f3; --paper: #fff; --ink: #15171a; --soft: #6b737c; --text: #474e56; --line: #cfd5db; --sun: #ffb005; --round: 16px; --fast: 140ms; --base: 260ms; --slow: 520ms; --arrive: cubic-bezier(.2, .7, .2, 1); }
+* { box-sizing: border-box; } [hidden] { display: none !important; }
+html, body { margin: 0; background: var(--day); color: var(--ink); font: 400 19px/1.45 Gantari, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; font-weight: inherit; list-style: none; }
+button, a { -webkit-tap-highlight-color: transparent; color: inherit; }
+button { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; border-radius: 12px; }
+
+/* solid: the one thing to do now. line: the other answer. quiet: anything that can wait. .rings: a person is needed, so a light runs round the edge. */
+.solid, .line, .go, .quiet, .icon { display: inline-flex; align-items: center; justify-content: center; border-radius: var(--round); font-weight: 600; line-height: 1.15; text-align: center; text-decoration: none; transition: background var(--fast), transform var(--fast), box-shadow var(--fast); }
+:is(.solid, .line, .go) { min-height: 60px; padding: 8px 28px; font-size: 20px; } :is(.solid, .line, .go, .quiet, .icon):active { transform: scale(.97); }
+.solid { background: var(--ink); color: #fff; } @media (hover: hover) { .solid:hover { background: #30353b; } .line:hover { background: #f8f9fa; } .quiet:hover, .icon:hover { background: #15171a10; } }
+.line { background: var(--paper); box-shadow: 0 1px 2px #3b475619, 0 10px 26px #3b475614; }
+.quiet { min-height: 46px; padding: 4px 16px; font-size: 18px; border-radius: 12px; }
+.icon { width: 46px; height: 46px; border-radius: 12px; } .icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.go, .rings { position: relative; isolation: isolate; background: none; color: var(--ink); }
+.go::before, .rings::before, .go::after, .rings::after { content: ""; position: absolute; z-index: -1; border-radius: 19px; background: linear-gradient(#fff, #fff) padding-box, conic-gradient(from var(--a), #ffe08a00 0 55%, #ffd84d 78%, #ff9d00 92%, #ffe08a00) border-box; border: 3px solid transparent; inset: -3px; animation: run 2.8s linear infinite; }
+.go::after, .rings::after { z-index: -2; inset: -9px; border-width: 9px; filter: blur(12px); background: conic-gradient(from var(--a), #ffe08a00 0 55%, #ffd84d 78%, #ff9d00 92%, #ffe08a00) border-box; }
+.solid.rings, .solid.rings:hover { background: none; color: var(--ink); }
+@keyframes run { to { --a: 360deg; } }
+.sign { width: 1.02em; height: 1.02em; margin-right: .4em; vertical-align: -.14em; fill: var(--ink); }
+.chip { min-height: 46px; padding: 8px 18px; border-radius: 14px; font-size: 17px; line-height: 1.2; font-weight: 600; text-align: left; background: var(--paper); box-shadow: 0 1px 2px #3b475619, 0 6px 16px #3b475612; transition: transform var(--fast); } .chip:active { transform: scale(.97); } .chip:disabled { opacity: .45; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .go::before, .rings::before { background: linear-gradient(#fff, #fff) padding-box, var(--sun) border-box; } }
