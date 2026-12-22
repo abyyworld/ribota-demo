@@ -1,0 +1,35 @@
+/* The owner's phone: Pip in the same daylight, one thing to do at a time. */
+html, body { height: 100%; overscroll-behavior: none; }
+main { max-width: 480px; height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+#pic { position: relative; flex: 1 1000 0; min-height: 180px; overflow: hidden; }
+#pic::after { content: ""; position: absolute; inset: auto 0 0; height: 56px; background: linear-gradient(#edf0f300, var(--day)); }
+#pic i { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; transition: opacity var(--slow) linear; } #pic i.on { opacity: 1; }
+#pic i[data-p="eyes"] { background-position: 50% 78%; } #pic i:is([data-p="wait"], [data-p="after"]) { background-position: 50% 100%; } #pic i[data-p^="home"] { background-size: contain; }   /* never cut off the hand or the toys */
+/* It rings: rings of yellow dots go out behind the picture */
+body[data-screen="ring"] main::before { content: ""; position: absolute; z-index: 1; pointer-events: none; mix-blend-mode: multiply; left: 50%; top: 34%; width: 150vmax; height: 150vmax; translate: -50% -50%; background: radial-gradient(circle, var(--sun) 1.9px, transparent 2.4px) 0 0 / 9px 9px; -webkit-mask: radial-gradient(circle, transparent calc(var(--r) - 34px), #000 var(--r), transparent calc(var(--r) + 34px)); mask: radial-gradient(circle, transparent calc(var(--r) - 34px), #000 var(--r), transparent calc(var(--r) + 34px)); animation: out 2.2s linear infinite; }
+@property --r { syntax: "<length>"; inherits: false; initial-value: 60px; } @keyframes out { from { --r: 40px; opacity: 1; } to { --r: 420px; opacity: 0; } } #sheet, footer { position: relative; z-index: 2; }
+#sheet { flex: 0 1 auto; min-height: 0; overflow: hidden auto; padding: 18px 22px 12px; }
+#sheet > * { animation: arrive 480ms var(--arrive) both; } #sheet > .acts { animation-delay: 230ms; }   /* the buttons arrive when they start to work */
+@keyframes arrive { from { opacity: 0; filter: blur(8px); } }
+h1 { font-size: 38px; line-height: 1.03; font-weight: 660; letter-spacing: -.03em; text-wrap: balance; } h1:focus { outline: none; } h1.long { font-size: 29px; line-height: 1.1; letter-spacing: -.024em; }
+#sheet p { margin-top: 10px; font-size: 18.5px; line-height: 1.36; color: var(--text); text-wrap: pretty; } #sheet p.order { margin: 0 0 8px; color: var(--soft); font-size: 16.5px; }
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; } .acts > * { grid-column: 1 / -1; } .acts > .half { grid-column: auto; } .acts button { min-height: 60px; padding: 8px 18px; font-size: 20px; width: 100%; } .acts button.quiet { min-height: 48px; font-size: 18px; } .acts button[disabled] { opacity: .45; } body[data-screen="ring"] #sheet { overflow: visible; } body[data-screen="ring"] .acts { gap: 14px; }
+textarea { width: 100%; margin-top: 16px; font: 560 19px/1.32 Gantari, system-ui, sans-serif; color: var(--ink); background: var(--paper); border: 0; border-radius: var(--round); padding: 14px 16px; resize: none; display: block; box-shadow: 0 6px 18px #3b475614; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 14px; } .top h1 { font-size: 32px; } body[data-screen="chat"] #pic { flex: 0 0 24%; min-height: 0; } body[data-screen="forum"] #pic { display: none; } body:is([data-screen="chat"], [data-screen="forum"]) #sheet { flex: 1 1 0; display: flex; flex-direction: column; padding: 14px 18px 12px; }
+#thread { flex: 1 1 0; min-height: 80px; overflow: hidden auto; margin: 10px 0 14px; display: flex; flex-direction: column; gap: 6px; } #thread li { max-width: 84%; padding: 9px 15px 11px; border-radius: 19px; font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; } #thread li:first-child { margin-top: auto; } #thread .pip { background: var(--paper); align-self: flex-start; border-bottom-left-radius: 5px; } #thread .me { background: var(--ink); color: #fff; align-self: flex-end; border-bottom-right-radius: 5px; } #thread .note { align-self: center; max-width: 92%; padding: 2px 8px; font-size: 14.5px; color: var(--soft); text-align: center; }
+#ready { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; } body[data-screen="chat"] .acts { margin: 10px 0 0; } body[data-screen="chat"] .acts button { min-height: 54px; font-size: 18px; padding: 6px 10px; }
+label { display: block; margin-top: 14px; font-size: 17px; color: var(--soft); } label textarea { margin-top: 6px; } #heard { min-height: 25px; font-size: 17.5px !important; }
+footer { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 24px calc(14px + env(safe-area-inset-bottom)); font-size: 14.5px; color: var(--soft); } footer b { color: var(--ink); font-weight: 700; font-size: 17px; }
+body[data-desk] footer { display: none; } body[data-desk] #sheet { padding-bottom: 22px; }   /* the frame around it says whose phone this is */
+body[data-screen="ring"] #pic { flex-basis: 62%; }
+@media (max-height: 700px) { h1 { font-size: 32px; } h1.long { font-size: 25px; } .acts { margin-top: 14px; gap: 8px; } .acts button { min-height: 52px; } #sheet { padding-top: 14px; } #pic { min-height: 0; } }   /* both answers always fit; the picture gives way first */
+@media (max-height: 470px) {   /* a phone held sideways: the words and the buttons come first */
+  #pic { min-height: 0; } body:is([data-screen="call"], [data-screen="chat"], [data-screen="share"]) #pic, footer { display: none; } #sheet { padding: 14px 18px; margin: auto 0; } h1 { font-size: 26px; } h1.long { font-size: 21px; } #sheet p, #sheet p.order, #heard, label { font-size: 15px !important; } #sheet p.order { margin-bottom: 4px; } label { margin-top: 8px; } textarea { font-size: 17px; padding: 8px 12px; }
+  .acts { margin-top: 10px; } .acts > * { grid-column: auto; } .acts button { min-height: 46px; font-size: 18px; padding: 8px 10px; } .acts button.quiet { min-height: 44px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { body[data-screen="ring"] main::before { --r: 200px; } }
+#pic i[data-p="idle"] { background-image: url(media/phone-idle.jpg); }
+#pic i[data-p="wait"] { background-image: url(media/phone-wait.jpg); }
+#pic i[data-p="eyes"] { background-image: url(media/phone-eyes.jpg); }
+#pic i[data-p="after"] { background-image: url(media/phone-after.jpg); }
+#pic i[data-p="clear"] { background-image: url(media/phone-clear.jpg); }

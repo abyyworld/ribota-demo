@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="ribota-alone" content="1"><meta property="og:image" content="https://abyyworld.github.io/ribota-demo/web/ribota/media/share.jpg"><meta property="og:url" content="https://abyyworld.github.io/ribota-demo/"><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ribota: a robot that knows when to ask</title>
+<meta name="description" content="Ribota is software that lets a home robot stop and call you when it is not sure. Try it with Pip.">
+<meta property="og:type" content="website"><meta property="og:title" content="A robot that knows when to ask"><meta property="og:description" content="Ribota is software that lets a home robot stop and call you when it is not sure. Try it with Pip.">
+<meta name="theme-color" content="#edf0f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2215%22%20fill=%22%23FFC61A%22/%3E%3Cg%20transform=%22rotate(13%2032%2033)%22%3E%3Crect%20x=%228%22%20y=%2211%22%20width=%2248%22%20height=%2243%22%20rx=%2217%22%20fill=%22%2316201C%22/%3E%3Crect%20x=%2218%22%20y=%2224%22%20width=%2210%22%20height=%2218%22%20rx=%225%22%20fill=%22%23F3F1EA%22/%3E%3Crect%20x=%2236%22%20y=%2224%22%20width=%2210%22%20height=%2218%22%20rx=%225%22%20fill=%22%23F3F1EA%22/%3E%3C/g%3E%3C/svg%3E" type="image/svg+xml"><link rel="apple-touch-icon" href="web/ribota/media/icon-180.png">
+<link rel="preload" href="web/ribota/fonts/Gantari.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="web/ribota/stage.js"><link rel="modulepreload" href="web/ribota/film.js"><link rel="modulepreload" href="web/ribota/homes.js"><link rel="modulepreload" href="web/ribota/room.js"><link rel="modulepreload" href="web/ribota/sound.js"><link rel="modulepreload" href="web/ribota/forum.js"><link rel="modulepreload" href="web/ribota/foley.js"><link rel="modulepreload" href="web/ribota/qr.js">
+<link rel="stylesheet" href="web/ribota/ribota.css"><link rel="stylesheet" href="web/ribota/stage.css"><link rel="stylesheet" href="web/ribota/forum.css">
+</head>
+<body data-show="room">
+<main>
+  <canvas id="film" role="img" aria-label="Pip, a white home robot, and a row of toy cars"></canvas>
+  <section id="homes" aria-label="36 simulated homes"><canvas aria-hidden="true"></canvas><div class="grid"></div></section>
+  <header><b id="mark"><svg class="sign" viewBox="0 0 60 60" aria-hidden="true"><g transform="rotate(13 30 30)"><rect x="4" y="7" width="52" height="46" rx="18"/><rect fill="#edf0f3" x="15" y="20" width="11" height="20" rx="5.5"/><rect fill="#edf0f3" x="34" y="20" width="11" height="20" rx="5.5"/></g></svg>Ribota</b>
+    <nav id="links" aria-label="More"><a class="quiet" href="#story">How it works</a><button id="write" class="quiet">Messages</button><button id="board" class="quiet">Forum</button>
+      <button id="hush" class="icon" aria-pressed="true" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wave" d="M15.5 9a4.2 4.2 0 010 6M18 6.5a8 8 0 010 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></nav></header>
+  <section id="task" hidden><p class="label">Your job for Pip</p><ol><li data-step="tidy">Put the toys away</li><li data-step="ask">Ask if unsure</li><li data-step="do">Do as you say</li></ol><p class="status"></p></section>
+  <section id="say" aria-live="polite"><h1><span class="g"></span><span class="b"></span></h1><p></p></section>
+  <div id="mini" aria-hidden="true"><p>Pip is calling</p><b>Bob may still want to play with these cars. Put them away?</b><span class="yes">Leave them</span><span>Put them away</span></div>
+  <button id="pip" type="button" hidden aria-label="Talk to Pip"></button>
+  <div id="bubble" role="status" hidden></div>
+  <footer id="dock">
+    <div id="act">
+      <div id="go" hidden><button class="solid rings">Put the toys away</button><button class="quiet">Use my own phone</button></div>
+      <div id="back" hidden><button class="solid rings">Call Pip back</button></div>
+      <div id="next" hidden><button class="solid" data-go="other">Try another home</button><button class="line" data-go="rule">Try a home with its own rule</button><button class="quiet" data-go="reset">Start again</button></div>
+    </div>
+    <p id="true" hidden></p>
+  </footer>
+  <section id="join" hidden></section>
+  <aside id="forum" inert aria-label="Forum"></aside>
+  <aside id="desk" inert aria-label="Your phone"><button id="away" class="icon" aria-label="Close the phone" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="glass"><iframe title="The owner's phone" allow="autoplay"></iframe></div></aside>
+</main>
+<article id="story">
+  <section class="same"><div><h2><span class="g">A mess and a game</span><span class="b">look the same.</span></h2><p>Same cars, same floor. Only somebody who lives there knows which one it is. So Pip stops with its hand above them, touches nothing, and calls.</p></div><canvas id="dots" role="img" aria-label="Pip crouching with its hand above a row of toy cars, drawn in dots"></canvas></section>
+  <section class="learn"><div><h2><span class="g">You answer once.</span><span class="b">Other robots learn it.</span></h2><p>If you choose to share, other homes can use your answer and don’t have to call. A home with its own rule is still asked. If you say nothing, nothing is shared.</p></div><canvas id="street" role="img" aria-label="Thirty-six homes made of dots. An answer spreads from one home to the others. Two stay yellow, because they have their own rule and still ask"></canvas></section>
+  <section id="hard" class="hard" hidden><div><h2><span class="g">Now you try.</span><span class="b">Give Pip a hard one.</span></h2><p>Any order, and anything it finds. Nothing here is written beforehand: an AI model decides it while you watch.</p><div class="tries"></div></div>
+    <div><form><label>You say<input name="order" maxlength="140" autocomplete="off"></label><label>Pip finds<input name="found" maxlength="140" autocomplete="off"></label><button class="solid">Ask Pip</button></form><ol aria-live="polite"></ol><p class="state" role="status"></p></div></section>
+  <section class="how"><h2><span class="g">Software for robots</span><span class="b">other people make.</span></h2>
+    <ol><li><h3>The robot</h3><p>Looks at the thing in front of it and says if it is sure. If a mistake can’t be undone, it isn’t allowed to be.</p></li><li><h3>The asker</h3><p>Turns “not sure” into one question you can answer in three seconds.</p></li><li><h3>The teacher</h3><p>Turns your answer into a rule, in one plain sentence you can change before anybody else sees it.</p></li><li><h3>The keeper</h3><p>Looks after one home’s own rule, and decides if a rule from outside may be used there.</p></li></ol>
+    <p class="note">Four small AI agents, with ordinary code checking each one. A robot can never settle a risky case alone, whatever the model says. When no AI model is connected, as on the public page, written answers stand in for the agents.</p></section>
+  <section class="with"><h2><span class="g">Built with</span></h2>
+    <ul><li><a href="https://github.com/google-deepmind/mujoco_menagerie" rel="noopener"><b>Google DeepMind</b><span>MuJoCo robot models</span></a></li><li><a href="https://www.unitree.com/g1" rel="noopener"><b>Unitree G1</b><span>the robot Pip is drawn from</span></a></li><li><a href="https://turingdb.ai" rel="noopener"><b>TuringDB</b><span>maps past answers</span></a></li><li><a href="https://modal.com" rel="noopener"><b>Modal</b><span>runs the demo and drew the film</span></a></li><li><a href="https://www.blender.org" rel="noopener"><b>Blender</b><span>made the film</span></a></li></ul>
+    <p class="note">These are tools we used, not partners. Ribota is not connected to Unitree. Robot model from MuJoCo Menagerie (BSD 3-Clause).</p>
+    <p class="note">This is an early demo, started at the Orchestra Hackathon at Entrepreneurs First, London, in December 2026. Pip is animated and the 36 homes are made up. The call, your answer and the sharing rules are working software. It has not run on a real robot yet.</p></section>
+</article>
+<script type="module" src="web/ribota/stage.js"></script>
+</body>
+</html>
