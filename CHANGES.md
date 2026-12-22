@@ -2,6 +2,9 @@
 
 Ribota started on 12 December 2026 at the Orchestra Hackathon. Some later events ask what was added after they began, so this list follows the times of the commits (UK time). Newest first.
 
+## 22 December
+- Fixed: every decision left about 150 MB of database files behind, so a long day of use could fill the disk. The decisions now go to a plain log, and the TuringDB graph is made from it once, when the server starts. It stays at about 120 MB.
+
 ## 21 December, the new look
 - **The page has a new look.** One picture fills the screen: Pip, close, in daylight, with one yellow light behind it. The words tell the story in two lines, the last thought in grey and the new one in black. New files: `homes.js`, `hard.js` and `handup/hard.py`. Almost completely rewritten: `film.js` (one WebGL canvas for the light, the film and the dots), `stage.css`, `ribota.css`, `phone.css` and `forum.css`. Partly rewritten: `stage.js`, `index.html` and `handup/server.py`.
 - **Kept from before 20 December:** the call, the messages, the forum, the sharing rules between homes, the other agents and the sounds. They were made from 12 to 17 December and only got small changes.

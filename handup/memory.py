@@ -1,11 +1,16 @@
-"""The shared memory in TuringDB: who decided what, when, and which rule every robot learned from it."""
+"""The shared memory: who decided what, when, and which rule every robot learned from it.
+
+The plain log is the record. The TuringDB graph is a copy of it for looking at, made once when the server starts.
+It is not written on every decision: each commit leaves about 50 MB of files behind, which once filled a disk with 17 GB in a day of tests."""
 
 import json
+import shutil
 import threading
 
 from foreman.config import DATA_DIR
 
 LOG = DATA_DIR / "handup-decisions.jsonl"
+NEWEST = 500             # how many decisions go into the graph
 
 
 def lit(v):
@@ -21,7 +26,7 @@ def props(**kw):
 
 
 class Memory:
-    """Writes to TuringDB, and to a plain log so no visitor's decision is lost if the database is busy."""
+    """Every decision goes to the plain log. The graph is made again from it at each start, so it never grows."""
 
     def __init__(self):
         DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -30,38 +35,46 @@ class Memory:
             from turingdb import TuringDB
 
             path = DATA_DIR / "turing-handup"
+            shutil.rmtree(path / "graphs" / "handup", ignore_errors=True)   # only the copy. The log beside it stays
             path.mkdir(parents=True, exist_ok=True)
             db = TuringDB(type="embedded", data_dir=str(path))
-            if "handup" not in db.list_available_graphs():
-                db.create_graph("handup")
-            elif "handup" not in db.list_loaded_graphs():  # on disk from an earlier start
-                db.load_graph("handup")
+            db.create_graph("handup")
             db.set_graph("handup")
             self.db = db
+            self._copy(self.log()[-NEWEST:])
         except Exception as e:
-            self.why = f"{type(e).__name__}: {str(e)[:160]}"
+            self.db, self.why = None, f"{type(e).__name__}: {str(e)[:160]}"
             print("memory: no graph, using the plain log.", self.why)
 
-    def decided(self, d):
-        with LOG.open("a") as f:
-            f.write(json.dumps(d) + "\n")
-        if not self.db:
+    def _copy(self, decisions):
+        """All of them in one commit."""
+        if not decisions:
             return
-        key = d["key"]
-        with self.lock:
-            ch = self.db.new_change()
-            self.db.checkout(change=ch)
-            try:
-                for s in (
-                    f"CREATE (:Decision {props(id=key, who=d['who'], at=d['at'], home=d['home'], order=d['order'], thing=d['thing'], question=d['question'], shown_why=d['why'], answer=d['answer'], seconds=float(d['seconds']))})",
-                    f"CREATE (:Rule {props(id='R-' + key, text=d['rule'], kind=d['kind'], place=d['place'], homes=len(d['homes']), kept_apart=len(d['apart']))})",
-                    f"MATCH (d:Decision {{id: {lit(key)}}}), (r:Rule {{id: {lit('R-' + key)}}}) CREATE (d)-[:TAUGHT]->(r)",
-                ):
-                    self.db.query(s)
-                    self.db.query("COMMIT")
-                self.db.query("CHANGE SUBMIT")
-            finally:
-                self.db.checkout()
+        self.db.checkout(change=self.db.new_change())
+        try:
+            for d in decisions:
+                key, g = d.get("key", ""), d.get
+                self.db.query(
+                    f"CREATE (:Decision {props(id=key, who=g('who', ''), at=g('at', ''), home=g('home', ''), order=g('order', ''), thing=g('thing', ''), question=g('question', ''), shown_why=g('why', ''), answer=g('answer', ''), seconds=float(g('seconds') or 0))})"
+                    f"-[:TAUGHT]->(:Rule {props(id='R-' + str(key), text=g('rule', ''), kind=g('kind', ''), place=g('place', ''), homes=len(g('homes') or []), kept_apart=len(g('apart') or []))})")
+            self.db.query("COMMIT")
+            self.db.query("CHANGE SUBMIT")
+        finally:
+            self.db.checkout()
+
+    def decided(self, d):
+        with self.lock, LOG.open("a") as f:
+            f.write(json.dumps(d) + "\n")
+
+    def log(self):
+        out = []
+        if LOG.exists():
+            for line in LOG.open():
+                try:
+                    out.append(json.loads(line))
+                except ValueError:
+                    pass
+        return out
 
     def rows(self, cypher):
         if not self.db:
@@ -71,13 +84,7 @@ class Memory:
 
     def past(self, kind):
         """What the record says about this kind of thing, in one line. Real counts from the decision log."""
-        seen = []
-        if LOG.exists():
-            for line in LOG.open():
-                try:
-                    seen.append(json.loads(line))
-                except ValueError:
-                    pass
+        seen = self.log()
         same = [d for d in seen if d.get("kind") == kind]
         n = len(seen)
         head = f"Checked {n} past decision{'' if n == 1 else 's'}."
