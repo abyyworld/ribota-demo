@@ -2,6 +2,10 @@
 
 Ribota is software that lets a home robot stop and call its owner when an order does not fit what it finds. It is meant to run on robots other people make. We do not build robots.
 
+![Pip has stopped above a toy car and is calling: the phone on the right shows Pip and two buttons, Answer and Not now](docs/calling.jpg)
+
+*The moment Pip calls, from the running demo. Pip is animated.*
+
 You tell Pip, "Put the toys away." Pip finds Bob's cars set out like a game, stops with its hand above them and calls you. You tap an answer and choose whether to share the answer. Robots in other homes can then use it without calling. A home with its own rule is still asked.
 
 **What this is:** an early demo. Pip is animated, the 36 homes are made up, no real robot has run this, and it has no users. The call, your answer and the sharing rules are working software.
@@ -14,7 +18,7 @@ It started as "Hand Up", built by one person in a day at the Orchestra Hackathon
 ./run.sh
 ```
 
-The first run installs what it needs. The page opens at `http://localhost:8767`. Click **Put the toys away**. That one click starts everything, and your phone slides in on the screen when Pip calls.
+Tested from a fresh download on a Mac with Python 3.14. The first run installs what it needs. The page opens at `http://localhost:8767`. Click **Put the toys away**. That one click starts everything, and your phone slides in on the screen when Pip calls.
 
 To use a real phone, click **Use my own phone**, scan the code, tap **Let Pip call me** on the phone, and then say yes on the big screen. The phone has to be on the same wifi.
 
