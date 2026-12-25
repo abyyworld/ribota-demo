@@ -61,7 +61,7 @@ Each one is a single model call with a fixed answer shape, and code checks every
 | Teacher | Turns one answer into a short rule for that kind of thing only |
 | Keeper | Checks a shared rule against each home's own rule |
 
-**Give Pip a hard one** is the part where nothing is written beforehand (`handup/hard.py`). The robot agent says what it would do, what could be lost, and whether it is sure. Then code decides. If something could be lost, if the action is not what was ordered, or if a person, an animal, a payment or a deletion is involved, the robot has to ask, however sure it feels. The asker agent writes the question. It uses Qwen3 30B A3B in 4 bits, an open model, on one small GPU that sleeps five minutes after the last question. Set `HARD_URL`, `HARD_KEY` and `HARD_MODEL`. Without them the part is not shown.
+**Give Pip a hard one** is the part where nothing is written beforehand (`handup/hard.py`). The robot agent says what it would do, what could be lost, and whether it is sure. Then code decides. If the model names anything that could be lost, if the action is not what was ordered, or if a word is on a short fixed list (cat, child, visitor, pay, delete and others), the robot has to ask, however sure it feels. The asker agent writes the question. It uses Qwen3 30B A3B in 4 bits, an open model, on one small GPU that sleeps five minutes after the last question. Set `HARD_URL`, `HARD_KEY` and `HARD_MODEL`. Without them the part is not shown.
 
 ## Check it
 
