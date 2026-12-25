@@ -80,6 +80,9 @@ It plays every way through the story with real taps, on a computer and a phone s
 
 ## Credits and licences
 
+The code is under the MIT licence, see [LICENSE](LICENSE). These parts come from other people and keep their own licences:
+
 - Robot model: Unitree G1 from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), BSD 3-Clause, copyright Unitree Robotics (`web/ribota/g1.LICENSE.txt`). Ribota is not connected to Unitree.
 - Models and materials in the film: [Poly Haven](https://polyhaven.com), CC0.
 - Font: [Gantari](https://github.com/Lafontype/Gantari), SIL Open Font License (`web/ribota/fonts/Gantari-OFL.txt`).
+- QR code maker: closely follows the [QR Code generator library](https://github.com/nayuki/QR-Code-generator) by Project Nayuki, MIT (`web/ribota/qr.LICENSE.txt`).
